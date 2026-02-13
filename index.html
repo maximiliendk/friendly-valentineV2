@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Friendly Valentine?</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s ease;
+}
+
+#yesBtn {
+  background-color: #222;
+  color: white;
+}
+
+#noBtn {
+  background-color: #555;
+  color: white;
+}
+
+#message {
+  font-size: 1.8rem;
+  color: white;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Sara… would you be my friendly valentine? 😌</h1>
+
+<div>
+  <button id="yesBtn">Yes 😎</button>
+  <button id="noBtn">No 😐</button>
+</div>
+
+<div id="message"></div>
+
+<script>
+let noCount = 0;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const message = document.getElementById("message");
+
+// ✅ Phrases marrantes entièrement en français
+const texts = [
+  "C'est juste friendly 😌",
+  "Genre… zéro pression 😇",
+  "Vibes totalement platoniques ✋",
+  "C'est légalement non-romantique 📜",
+  "Demande validée par le service RH ✔️",
+  "En gros, c'est juste une poignée de main 🤝",
+  "Sara, ça commence à devenir suspect 🤨",
+  "Il n’y a qu’une seule bonne réponse maintenant 😏"
+];
+
+noBtn.addEventListener("click", () => {
+  noCount++;
+
+  // Met à jour le texte en français
+  question.textContent = texts[Math.min(noCount - 1, texts.length - 1)];
+
+  // Yes devient plus gros
+  let yesSize = 1 + (noCount * 0.25);
+  yesBtn.style.transform = `scale(${yesSize})`;
+
+  // No devient plus petit
+  let noSize = Math.max(1 - (noCount * 0.12), 0.3);
+  noBtn.style.transform = `scale(${noSize})`;
+
+  // No bouge aléatoirement
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <h1 style="color:white; font-size:2.8rem;">Bon choix Sara 😎</h1>
+    <h2 style="color:white;">Certifié officiellement Friendly Valentines™ 🤝</h2>
+    <p style="color:white;">Pas de romance. Pas de drama. Juste des vibes de ouf.</p>
+    <div style="font-size:3rem;">🎉🤝🎉</div>
+  `;
+});
+</script>
+
+</body>
+</html>
